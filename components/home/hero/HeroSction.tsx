@@ -83,11 +83,10 @@ export const HeroSction = ({ categoryId }: { categoryId?: string }) => {
   }, [offers, categoryId]);
 
   const title =
-    (currentOffer &&
-      (locale === "ar"
-        ? currentOffer.title_ar || currentOffer.title_en
-        : currentOffer.title_en || currentOffer.title_ar)) ||
-    t("defaultTitle"); // ضيف key في ترجماتك لو عايز نص افتراضي
+    currentOffer &&
+    (locale === "ar"
+      ? currentOffer.title_ar || currentOffer.title_en
+      : currentOffer.title_en || currentOffer.title_ar);
 
   const discountText =
     currentOffer &&
